@@ -66,3 +66,68 @@ h1 {
     bottom: 0;
     width: 100%;
 }
+/* contact page */
+.contact-page { max-width:640px; margin:0 auto; }
+.contact-intro { margin:8px 0 20px; }
+.contact-card { background:#fff; border:1px solid #eceef0; border-radius:6px; box-shadow:0 1px 4px rgba(0,0,0,0.08); padding:20px 24px; margin-bottom:20px; }
+.card-heading { margin:0 0 12px; padding-bottom:8px; border-bottom:2px solid #222; font-size:20px; }
+.contact-page a { color:#2a6fb6; overflow-wrap:anywhere; }
+.contact-page a:hover { color:#1d4f82; }
+.contact-page a:focus-visible { outline:2px solid #2a6fb6; outline-offset:2px; }
+
+.form-field { margin-bottom:14px; }
+.form-field label { display:block; font-weight:bold; font-size:14px; margin-bottom:6px; }
+.form-field .required { color:#b3261e; font-weight:normal; }
+.form-field input, .form-field textarea { width:100%; padding:9px 10px; font:inherit; font-size:14px; color:#222; border:1px solid #c7ccd1; border-radius:4px; background:#fff; }
+.form-field textarea { resize:vertical; min-height:96px; }
+.form-field input:focus, .form-field textarea:focus { outline:none; border-color:#2a6fb6; box-shadow:0 0 0 3px rgba(42,111,182,0.2); }
+.form-field .is-invalid { border-color:#b3261e; }
+.form-field .is-invalid:focus { border-color:#b3261e; box-shadow:0 0 0 3px rgba(179,38,30,0.2); }
+.field-error { margin:4px 0 0; color:#b3261e; font-size:13px; line-height:1.4; }
+.btn-primary { background:#2a6fb6; color:#fff; border:0; border-radius:4px; padding:10px 22px; font:inherit; font-size:14px; font-weight:bold; cursor:pointer; }
+.btn-primary:hover { background:#1d4f82; }
+.btn-primary:focus-visible { outline:2px solid #1d4f82; outline-offset:2px; }
+.form-success { margin:0 0 16px; padding:10px 12px; border-radius:4px; background:#e7f4ea; color:#1e5e2e; border:1px solid #b7dcc0; }
+
+.contact-page .social-links { list-style:none; margin:0; padding:0 0 0 16px; }
+.social-links li { margin:4px 0; }
+.social-links a { display:inline-flex; align-items:center; gap:10px; padding:6px 0; text-decoration:none; }
+.social-links a:hover { text-decoration:underline; }
+.social-icon { width:18px; height:18px; fill:currentColor; flex-shrink:0; }
+.visually-hidden { position:absolute; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0; }
+.main-nav a:focus-visible { outline:2px solid #fff; outline-offset:2px; background:rgba(255,255,255,0.06); text-decoration:underline; }
+@media (max-width:600px) {
+  .contact-card { padding:16px; }
+}
+
+/* small screens: let the header and nav wrap instead of overflowing */
+.header-inner, .main-nav { flex-wrap:wrap; }
+@media (max-width:600px) {
+  .header-inner { padding:14px 16px; gap:8px 20px; }
+  .site-title { font-size:22px; }
+  .main-nav { gap:4px 8px; }
+}
+
+/* homepage course cards */
+.courses-section { margin-top:32px; }
+.section-header { display:flex; align-items:baseline; justify-content:space-between; gap:12px; padding-bottom:10px; margin-bottom:20px; border-bottom:2px solid #222; }
+.section-header h2 { margin:0; font-size:22px; }
+.course-count { color:#555; font-size:14px; }
+.container ul.course-grid { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(auto-fill, minmax(260px, 1fr)); gap:20px; }
+.course-card { position:relative; display:flex; flex-direction:column; padding:20px; background:#fff; border:1px solid #e3e6e9; border-top:4px solid #2a6fb6; border-radius:6px; box-shadow:0 1px 3px rgba(0,0,0,0.06); transition:box-shadow .15s ease, transform .15s ease; }
+.course-card:hover, .course-card:focus-within { box-shadow:0 6px 16px rgba(0,0,0,0.12); transform:translateY(-2px); }
+.course-number { font-size:13px; font-weight:bold; color:#2a6fb6; letter-spacing:1px; }
+.course-card-title { margin:6px 0 8px; font-size:18px; line-height:1.3; }
+.container .course-card-title a { color:#222; text-decoration:none; }
+/* stretch the title link over the whole card so the card is clickable */
+.course-card-title a::after { content:""; position:absolute; inset:0; border-radius:6px; }
+.course-card-title a:focus-visible { outline:none; }
+.course-card:focus-within { outline:2px solid #2a6fb6; outline-offset:2px; }
+.course-card-desc { margin:0 0 16px; font-size:14px; flex-grow:1; }
+.course-meta { display:flex; gap:24px; margin:0 0 16px; padding-top:12px; border-top:1px solid #eceef0; font-size:13px; }
+.course-meta dt { color:#666; text-transform:uppercase; font-size:11px; letter-spacing:.5px; margin-bottom:2px; }
+.course-meta dd { margin:0; font-weight:bold; color:#333; }
+.course-card-cta { color:#2a6fb6; font-weight:bold; font-size:14px; }
+.course-card:hover .course-card-cta { text-decoration:underline; }
+.courses-empty { color:#555; }
+@media (prefers-reduced-motion: reduce) { .course-card { transition:none; } .course-card:hover, .course-card:focus-within { transform:none; } }

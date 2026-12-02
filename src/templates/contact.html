@@ -1,0 +1,63 @@
+{% extends 'layout.html' %}
+
+{% block title %}Contact Us - Course Explainer{% endblock %}
+
+{% macro social_icon(name) -%}
+{%- if name == 'twitter' -%}
+<svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M23 4.6a9 9 0 0 1-2.6.7 4.5 4.5 0 0 0 2-2.5 9 9 0 0 1-2.9 1.1 4.5 4.5 0 0 0-7.7 4.1A12.8 12.8 0 0 1 2.5 3.3a4.5 4.5 0 0 0 1.4 6 4.5 4.5 0 0 1-2-.6v.1a4.5 4.5 0 0 0 3.6 4.4 4.5 4.5 0 0 1-2 .1 4.5 4.5 0 0 0 4.2 3.1A9 9 0 0 1 1 18.3 12.8 12.8 0 0 0 7.9 20.3c8.3 0 12.8-6.9 12.8-12.8v-.6A9 9 0 0 0 23 4.6z"/></svg>
+{%- elif name == 'linkedin' -%}
+<svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 8.5h4V21h-4zM5.5 2.5a2.3 2.3 0 1 1 0 4.6 2.3 2.3 0 0 1 0-4.6zM10 8.5h3.8v1.7h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.7 4.8 6.1V21h-4v-5.9c0-1.4 0-3.2-2-3.2s-2.3 1.5-2.3 3.1v6H10z"/></svg>
+{%- elif name == 'github' -%}
+<svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.7.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg>
+{%- endif -%}
+{%- endmacro %}
+
+{% macro field(name, label, type='text', placeholder='', textarea=False, minlength=None) -%}
+<div class="form-field">
+    <label for="contact-{{ name }}">{{ label }} <span class="required" aria-hidden="true">*</span></label>
+    {% set err = errors.get(name) %}
+    {% set common %}id="contact-{{ name }}" name="{{ name }}" placeholder="{{ placeholder }}" maxlength="{{ limits[name] }}" required{% if minlength %} minlength="{{ minlength }}"{% endif %}{% if err %} class="is-invalid" aria-invalid="true" aria-describedby="contact-{{ name }}-error"{% endif %}{% endset %}
+    {% if textarea %}
+    <textarea {{ common }} rows="4">{{ values.get(name, '') }}</textarea>
+    {% else %}
+    <input type="{{ type }}" {{ common }} value="{{ values.get(name, '') }}">
+    {% endif %}
+    {% if err %}<p class="field-error" id="contact-{{ name }}-error">{{ err }}</p>{% endif %}
+</div>
+{%- endmacro %}
+
+{% block content %}
+<section class="contact-page" aria-labelledby="contact-heading">
+    <h1 id="contact-heading">Contact Us</h1>
+    {% if contact.intro %}<p class="contact-intro">{{ contact.intro }}</p>{% endif %}
+
+    <div class="contact-card">
+        {% if sent %}
+        <p class="form-success" role="status">Thanks for getting in touch! We'll get back to you soon.</p>
+        {% elif errors %}
+        <p class="visually-hidden" role="alert">Please fix the highlighted fields and try again.</p>
+        {% endif %}
+        <form class="contact-form" method="post" action="{{ url_for('contact') }}" novalidate>
+            {{ field('name', 'Name', placeholder='Enter your full name') }}
+            {{ field('email', 'Email', type='email', placeholder='your.email@example.com') }}
+            {{ field('address', 'Address', placeholder='Enter your address', textarea=True, minlength=address_min_length) }}
+            <button type="submit" class="btn-primary">Send Message</button>
+        </form>
+    </div>
+
+    {% if social_links %}
+    <div class="contact-card">
+        <h2 class="card-heading">Follow Us</h2>
+        <nav aria-label="Social media">
+            <ul class="social-links">
+                {% for link in social_links %}
+                <li>
+                    <a href="{{ link.url }}" target="_blank" rel="noopener noreferrer">{{ social_icon(link.icon) }}{{ link.label }}<span class="visually-hidden"> (opens in new tab)</span></a>
+                </li>
+                {% endfor %}
+            </ul>
+        </nav>
+    </div>
+    {% endif %}
+</section>
+{% endblock %}
